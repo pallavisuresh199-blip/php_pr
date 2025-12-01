@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Registration Form</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .form-container, .result-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #6a11cb;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+        }
+        
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-reset {
+            background: #95a5a6;
+            margin-left: 10px;
+        }
+        
+        .btn-reset:hover {
+            background: #7f8c8d;
+        }
+        
+        .result-container {
+            display: none;
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #6a11cb;
+        }
+        
+        .user-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-card {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #6a11cb;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #6a11cb;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            color: #333;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .form-container, .result-container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Online Registration</h1>
+            <p class="subtitle">Please fill out the form below to complete your registration</p>
+        </header>
+        
+        <div class="form-container" id="registrationForm">
+            <form id="appForm" method="POST">
+                <div class="form-group">
+                    <label for="firstName" class="required">First Name</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="Enter your first name">
+                    <div class="error" id="firstNameError">First name is required</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName" class="required">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" placeholder="Enter your last name">
+                    <div class="error" id="lastNameError">Last name is required</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="required">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address">
+                    <div class="error" id="emailError">Please enter a valid email address</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone" class="required">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                    <div class="error" id="phoneError">Please enter a valid phone number</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" min="1885-01-01" max="2025-12-31">
+                </div>
+                
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender">
+                        <option value="">Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                        <option value="prefer-not-to-say">Prefer not to say</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Enter your address"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" placeholder="Enter your city">
+                </div>
+                
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <select id="country" name="country">
+                        <option value="">Select Country</option>
+                        <option value="india">India</option>
+                        <option value="usa">United States</option>
+                        <option value="canada">Canada</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="australia">Australia</option>
+                        <option value="germany">Germany</option>
+                        <option value="france">France</option>
+                        <option value="japan">Japan</option>
+                        <option value="china">China</option>
+                        <option value="brazil">Brazil</option>
+                        <option value="mexico">Mexico</option>
+                        <option value="south-africa">South Africa</option>
+                        <option value="russia">Russia</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="education">Education Level</label>
+                    <select id="education" name="education">
+                        <option value="">Select Education Level</option>
+                        <option value="high-school">High School</option>
+                        <option value="diploma">Diploma</option>
+                        <option value="associate">Associate Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="doctorate">Doctorate</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="comments">Additional Comments</label>
+                    <textarea id="comments" name="comments" rows="4" placeholder="Any additional information you'd like to share"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn">Submit Registration</button>
+                    <button type="reset" class="btn btn-reset">Reset Form</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="result-container" id="resultContainer">
+            <h2 class="result-header">Registration Successful!</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Thank you for registering. Here is the information you submitted:</p>
+            
+            <div class="user-info" id="userInfo">
+                <!-- User information will be displayed here -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" id="backToForm">Back to Registration Form</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Online Registration Form &copy; 2023 | Assignment Due: 19 December</p>
+        </footer>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Set min and max dates for date of birth
+            const currentYear = new Date().getFullYear();
+            const minDate = new Date(1885, 0, 1); // January 1, 1885
+            const maxDate = new Date(2025, 11, 31); // December 31, 2025
+            
+            // Format dates as YYYY-MM-DD for the input field
+            const minDateStr = minDate.toISOString().split('T')[0];
+            const maxDateStr = maxDate.toISOString().split('T')[0];
+            
+            // Set the min and max attributes for the date input
+            $('#dob').attr('min', minDateStr);
+            $('#dob').attr('max', maxDateStr);
+            
+            // Form validation
+            $('#appForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // Reset error messages
+                $('.error').hide();
+                
+                // Validate first name
+                if ($('#firstName').val().trim() === '') {
+                    $('#firstNameError').show();
+                    isValid = false;
+                }
+                
+                // Validate last name
+                if ($('#lastName').val().trim() === '') {
+                    $('#lastNameError').show();
+                    isValid = false;
+                }
+                
+                // Validate email
+                const email = $('#email').val().trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (email === '' || !emailRegex.test(email)) {
+                    $('#emailError').show();
+                    isValid = false;
+                }
+                
+                // Validate phone
+                const phone = $('#phone').val().trim();
+                const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+                if (phone === '' || !phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''))) {
+                    $('#phoneError').show();
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // In a real application, this would be sent to a PHP backend
+                    // For this demo, we'll simulate processing and display the result
+                    processFormData();
+                }
+            });
+            
+            // Process form data and display results
+            function processFormData() {
+                // Collect form data
+                const formData = {
+                    firstName: $('#firstName').val().trim(),
+                    lastName: $('#lastName').val().trim(),
+                    email: $('#email').val().trim(),
+                    phone: $('#phone').val().trim(),
+                    dob: $('#dob').val(),
+                    gender: $('#gender').val(),
+                    address: $('#address').val().trim(),
+                    city: $('#city').val().trim(),
+                    country: $('#country').val(),
+                    education: $('#education').val(),
+                    comments: $('#comments').val().trim()
+                };
+                
+                // Format and display the data
+                displayFormData(formData);
+                
+                // Show result container and hide form
+                $('#registrationForm').hide();
+                $('#resultContainer').show();
+            }
+            
+            // Display form data in a formatted way
+            function displayFormData(data) {
+                const userInfo = $('#userInfo');
+                userInfo.empty();
+                
+                // Personal Information
+                let personalInfo = `
+                    <div class="info-card">
+                        <div class="info-label">Personal Information</div>
+                        <div class="info-value">${data.firstName} ${data.lastName}</div>
+                        <div class="info-value">${data.email}</div>
+                        <div class="info-value">${data.phone}</div>
+                        ${data.dob ? <div class="info-value">Date of Birth: ${formatDate(data.dob)}</div> : ''}
+                        ${data.gender ? <div class="info-value">Gender: ${formatGender(data.gender)}</div> : ''}
+                    </div>
+                `;
+                
+                // Address Information
+                let addressInfo = `
+                    <div class="info-card">
+                        <div class="info-label">Address Information</div>
+                        ${data.address ? <div class="info-value">${data.address}</div> : '<div class="info-value">Not provided</div>'}
+                        ${data.city ? <div class="info-value">${data.city}</div> : ''}
+                        ${data.country ? <div class="info-value">${formatCountry(data.country)}</div> : ''}
+                    </div>
+                `;
+                
+                // Education and Comments
+                let educationInfo = `
+                    <div class="info-card">
+                        <div class="info-label">Education & Comments</div>
+                        ${data.education ? <div class="info-value">Education: ${formatEducation(data.education)}</div> : '<div class="info-value">Education: Not provided</div>'}
+                        ${data.comments ? <div class="info-value" style="margin-top: 10px;">Comments: ${data.comments}</div> : ''}
+                    </div>
+                `;
+                
+                userInfo.append(personalInfo);
+                userInfo.append(addressInfo);
+                userInfo.append(educationInfo);
+            }
+            
+            // Format date for display
+            function formatDate(dateString) {
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                return new Date(dateString).toLocaleDateString(undefined, options);
+            }
+            
+            // Format gender for display
+            function formatGender(gender) {
+                const genderMap = {
+                    'male': 'Male',
+                    'female': 'Female',
+                    'other': 'Other',
+                    'prefer-not-to-say': 'Prefer not to say'
+                };
+                return genderMap[gender] || gender;
+            }
+            
+            // Format country for display
+            function formatCountry(country) {
+                const countryMap = {
+                    'india': 'India',
+                    'usa': 'United States',
+                    'canada': 'Canada',
+                    'uk': 'United Kingdom',
+                    'australia': 'Australia',
+                    'germany': 'Germany',
+                    'france': 'France',
+                    'japan': 'Japan',
+                    'china': 'China',
+                    'brazil': 'Brazil',
+                    'mexico': 'Mexico',
+                    'south-africa': 'South Africa',
+                    'russia': 'Russia',
+                    'other': 'Other'
+                };
+                return countryMap[country] || country;
+            }
+            
+            // Format education for display
+            function formatEducation(education) {
+                const educationMap = {
+                    'high-school': 'High School',
+                    'diploma': 'Diploma',
+                    'associate': 'Associate Degree',
+                    'bachelor': "Bachelor's Degree",
+                    'engineering': 'Engineering',
+                    'master': "Master's Degree",
+                    'doctorate': 'Doctorate',
+                    'other': 'Other'
+                };
+                return educationMap[education] || education;
+            }
+            
+            // Back to form button
+            $('#backToForm').on('click', function() {
+                $('#resultContainer').hide();
+                $('#registrationForm').show();
+                $('#appForm')[0].reset();
+            });
+        });
+    </script>
+</body>
+</html>
